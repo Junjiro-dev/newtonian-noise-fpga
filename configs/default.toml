@@ -1,0 +1,33 @@
+[rock]      # hard rock, no free surface (NNNN-style toy)
+rho0 = 3000.0      # kg/m^3
+c_p = 6000.0       # m/s
+c_s = 4000.0       # m/s (NNNN Table 1)
+[array]     # NNNN baseline: 8 sensors on cube corners, mirror at origin
+half_side = 200.0  # m
+snr = 15.0         # per-channel signal rms / white-noise rms
+[data]
+fs = 64.0          # Hz
+f_min = 1.0        # NNNN Table 1 band
+f_max = 10.0
+p_fraction = 0.2   # probability a wave is P (else S), as NNNN
+amplitude = 1.0e-9 # m
+segment_s = 64.0
+n_train = 40
+n_test = 10
+n_stationary_waves = 10
+packet_rate = 0.5  # packets per second (transient scenario)
+sigma_f_min = 0.5
+sigma_f_max = 2.0
+seed = 1
+[filter]
+taps = 16          # L
+ridge = 1.0e-6     # relative to mean diagonal of X^T X
+[network]
+hidden = 8
+epochs = 30
+batch = 256
+learning_rate = 1.0e-3
+beta0 = 1.0e-5
+[hardware]
+latency_cutoff = 2
+clock_period_ns = 10.0

@@ -1,0 +1,6 @@
+ECP5 LFE5U-85F CABGA381, yosys -m ghdl synth_ecp5 + nextpnr-ecp5 --freq 100 --timing-allow-fail
+nn: --out-of-context (its parallel input window exceeds the package pins)
+
+core             LUT4 TRELLIS_FF DP16KD MULT18X18D  Fmax
+wiener_fir         98        148      2          1  59.69 MHz
+nn               8386      18242      0          0  95.85 MHz
